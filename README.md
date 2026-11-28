@@ -120,8 +120,8 @@ which yields an `O(n)` solution. For `k = 2` there is even a closed form based o
 Each file runs on its own with Node.js:
 
 ```bash
-git clone https://github.com/RobsonRamos/AlgorithmsExercises.git
-cd AlgorithmsExercises
+git clone https://github.com/RobsonRamos/classic-cs-problems.git
+cd classic-cs-problems
 node classPresident.js      # → "All tests pass!"
 ```
 
