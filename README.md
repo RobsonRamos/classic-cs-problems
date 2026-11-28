@@ -1,51 +1,117 @@
 <div align="center">
 
-# 🧠 Algorithms Exercises
+# 🧠 Classic Problems in Computer Science
 
-**Solutions to classic algorithmic challenges from HackerRank, GeeksforGeeks and technical interviews, in JavaScript.**
+**Timeless puzzles that keep the mind sharp, each one reduced to its formal model and solved in JavaScript.**
+
+*"An algorithm must be seen to be believed."* (Donald Knuth)
 
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![HackerRank](https://img.shields.io/badge/HackerRank-00EA64?logo=hackerrank&logoColor=black)](https://www.hackerrank.com/)
-[![GeeksforGeeks](https://img.shields.io/badge/GeeksforGeeks-2F8D46?logo=geeksforgeeks&logoColor=white)](https://www.geeksforgeeks.org/)
+[![Topic](https://img.shields.io/badge/topic-Theoretical_CS-blueviolet)](#)
+[![Field](https://img.shields.io/badge/field-Graph_Theory_·_Combinatorics_·_Pattern_Matching-informational)](#)
+
+[Motivation](#-motivation) •
+[Problem catalogue](#-problem-catalogue) •
+[Problems in depth](#-problems-in-depth) •
+[Running](#-running)
 
 </div>
 
 ---
 
-## 🔎 Overview
+## 🔭 Motivation
 
-A collection of algorithm problems I solved while practicing for technical interviews. Each file is self-contained: it has the **problem statement** as a comment followed by the **solution**, so you can read it from top to bottom.
+Every engineer uses frameworks. Fewer can look at a messy, real-world question and see the **classic problem hiding underneath**: a graph whose components need counting, a recurrence nearly two thousand years old, a pattern to find inside a matrix.
+
+This repository is a **mental gym**. Each problem is short to state, sits on a well-studied body of theory, and is easy to get subtly wrong. The goal is not only to reach the right answer but to **name the underlying model**, reason about its **complexity**, and recognize it the next time it turns up in disguise.
 
 | | |
 |---|---|
-| **Field of study** | Algorithms · Problem solving · Graph traversal · String manipulation · Simulation |
+| **Field of study** | Algorithm design · Graph theory · Combinatorics · String & pattern matching · Computational complexity |
 | **Language** | JavaScript (ES6+) |
-| **Sources** | HackerRank · GeeksforGeeks · real interview prompts |
+| **Origins** | Classical mathematics, HackerRank, GeeksforGeeks, technical interviews |
 
 ---
 
-## 🧠 Why it's challenging
+## 🧪 Problem catalogue
 
-These problems are short to state but easy to get wrong:
+| # | Problem | Underlying model | Field | Reference complexity | Status |
+|---|---|---|---|---|---|
+| 1 | [**The Josephus Problem**](#1-the-josephus-problem) | Elimination on a circular sequence | Combinatorics · Recurrences | `O(n)` with the recurrence | ✅ [`classPresident.js`](classPresident.js) |
+| 2 | [**Counting Islands**](#2-counting-islands) | Connected components of an implicit graph | Graph theory | `O(R·C)` | ✅ [`numberOfIslands.js`](numberOfIslands.js) |
+| 3 | [**First Unique Symbol**](#3-first-unique-symbol) | Frequency counting over a stream | Hashing | `O(n)` | ✅ [`firstNonRepeatingCharacter.js`](firstNonRepeatingCharacter.js) |
+| 4 | [**Multiset Equality**](#4-multiset-equality) | Equivalence of unordered collections | Sorting · Hashing | `O(n log n)` / `O(n)` | ✅ [`twoArraysAreEqualOrNot.js`](twoArraysAreEqualOrNot.js) |
+| 5 | [**2-D Pattern Matching**](#5-2-d-pattern-matching) | Sub-matrix search | Stringology | `O(R·C)` (Baker–Bird) | 🚧 [`TheGridSearch.js`](TheGridSearch.js) |
+| 6 | [**Time to Language**](#6-time-to-language) | Mapping numbers to natural language | Formal languages | `O(1)` | 🚧 [`TheTimeinWords.js`](TheTimeinWords.js) |
 
-- **Graph thinking on a grid.** *Number of Islands* treats a matrix as a graph and needs a flood-fill (DFS) over 8 directions while tracking visited cells.
-- **2-D pattern matching.** *The Grid Search* has to find a sub-matrix inside a matrix efficiently and handle overlapping partial matches.
-- **Circular simulation.** *Class President* is a variant of the **Josephus problem**. Removing elements from a circle while keeping the right index is a classic source of off-by-one bugs.
-- **Edge cases everywhere.** Repeated characters in *First Non-Repeating Character* and duplicates or ordering in *Two Arrays Are Equal*.
+> ✅ solved · 🚧 problem statement recorded, solution in progress
 
 ---
 
-## 📋 Problems
+## 🔬 Problems in depth
 
-| # | Problem | Topic | Source | Solution |
-|---|---|---|---|---|
-| 1 | Number of Islands | Graphs · DFS · Matrix | [GeeksforGeeks](https://www.geeksforgeeks.org/find-number-of-islands/) | [`numberOfIslands.js`](numberOfIslands.js) |
-| 2 | The Grid Search | 2-D pattern matching | [HackerRank](https://www.hackerrank.com/challenges/the-grid-search/problem) | [`TheGridSearch.js`](TheGridSearch.js) |
-| 3 | Class President (Josephus problem) | Simulation · Circular lists | Interview | [`classPresident.js`](classPresident.js) |
-| 4 | The Time in Words | Strings · Edge cases | [HackerRank](https://www.hackerrank.com/challenges/the-time-in-words/problem) | [`TheTimeinWords.js`](TheTimeinWords.js) 🚧 *in progress* |
-| 5 | First Non-Repeating Character | Hashing · Strings | [GeeksforGeeks](https://www.geeksforgeeks.org/given-a-string-find-its-first-non-repeating-character/) | [`firstNonRepeatingCharacter.js`](firstNonRepeatingCharacter.js) |
-| 6 | Two Arrays Are Equal or Not | Sorting · Arrays | GeeksforGeeks | [`twoArraysAreEqualOrNot.js`](twoArraysAreEqualOrNot.js) |
+### 1. The Josephus Problem
+
+> *n people stand in a circle. Going around, every k-th person is eliminated until only one remains. Who survives?*
+
+The story goes back to the historian **Flavius Josephus** (1st century AD). The problem became a classic of combinatorics and is studied at length in Knuth's *Concrete Mathematics*. Here it appears in disguise as a teacher electing a **class president** by walking around a circle of students.
+
+**Why it's hard:** removing elements while walking a circular structure is a breeding ground for off-by-one errors. Every removal shifts the indices behind it.
+
+**The theory:** the survivor follows a recurrence:
+
+$$J(1, k) = 0, \qquad J(n, k) = \big(J(n-1, k) + k\big) \bmod n$$
+
+which yields an `O(n)` solution. For `k = 2` there is even a closed form based on the binary representation of `n`. The solution in this repo uses **direct simulation** and checks it against known cases (for example `n = 100, k = 2 → 73`).
+
+---
+
+### 2. Counting Islands
+
+> *Given a binary matrix, count the groups of connected `1`s.*
+
+**The model:** the matrix is an **implicit graph**. Each land cell is a vertex, and adjacent land cells share an edge. Counting islands means counting **connected components**, one of the most basic questions in graph theory.
+
+**Why it's hard:** the graph is never built explicitly. You have to traverse it in place, stay within the boundaries, include diagonal neighbours and never visit a cell twice.
+
+**The approach:** scan the grid. Each unvisited land cell starts a new island and triggers a recursive **flood fill** (depth-first search) that marks every reachable cell. Each cell is processed a constant number of times, which gives `O(R·C)`. Union-Find (disjoint sets) is an equally classic alternative.
+
+---
+
+### 3. First Unique Symbol
+
+> *Return the first character in a string that never repeats.*
+
+**The model:** a **frequency count** over a sequence, the same building block behind compression, cryptanalysis and streaming algorithms.
+
+**The approach:** one pass builds a frequency table in a hash map, and a second pass finds the first symbol whose count is 1. Linear time and memory proportional to the alphabet size.
+
+---
+
+### 4. Multiset Equality
+
+> *Do two arrays contain exactly the same elements, regardless of order?*
+
+**The model:** checking whether two **multisets** are equal.
+
+**The trade-off:** a **canonical form** (sorting both arrays, then comparing) costs `O(n log n)` and needs no extra structure. A **hash-based** frequency comparison runs in `O(n)` expected time but uses more memory. The solution here uses the canonical-form approach.
+
+---
+
+### 5. 2-D Pattern Matching
+
+> *Does a small digit grid appear as a contiguous block inside a larger grid?*
+
+**The model:** the two-dimensional generalization of **string matching**. The naive approach costs `O(R·C·r·c)`. The **Baker–Bird** algorithm (Aho–Corasick on rows, KMP on columns) and **2-D Rabin–Karp** hashing reduce it to near-linear time. These ideas come from bioinformatics, image recognition and plagiarism detection.
+
+---
+
+### 6. Time to Language
+
+> *Convert `5:47` into "thirteen minutes to six".*
+
+**The model:** a small **translation from numbers into natural language**. The difficulty is not computation but **specification**: "o'clock", "quarter past", "half past", singular and plural, and the switch from *past* to *to* after the half hour. A good exercise in covering edge cases exhaustively.
 
 ---
 
@@ -56,10 +122,17 @@ Each file runs on its own with Node.js:
 ```bash
 git clone https://github.com/RobsonRamos/AlgorithmsExercises.git
 cd AlgorithmsExercises
-node numberOfIslands.js
+node classPresident.js      # → "All tests pass!"
 ```
 
 ---
+
+## 📚 Further reading
+
+- R. Graham, D. Knuth, O. Patashnik, *Concrete Mathematics*: chapter 1 covers the Josephus problem.
+- T. Cormen et al., *Introduction to Algorithms (CLRS)*: graph search, hashing and string matching.
+- D. Gusfield, *Algorithms on Strings, Trees, and Sequences*: pattern matching, including 2-D.
+- R. Sedgewick & K. Wayne, *Algorithms*, 4th ed.
 
 ## 🔗 Related
 
@@ -69,6 +142,6 @@ node numberOfIslands.js
 
 <div align="center">
 
-Made with ☕ by [Robson Ramos](https://github.com/RobsonRamos) · Leave a ⭐ if you find it useful
+Made with ☕ by [Robson Ramos](https://github.com/RobsonRamos) · Leave a ⭐ if a puzzle here made you think
 
 </div>
