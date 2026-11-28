@@ -140,6 +140,12 @@ node classPresident.js      # → "All tests pass!"
 
 ---
 
+## 📄 License
+
+Distributed under the [MIT License](LICENSE). © 2020 Robson Ramos
+
+---
+
 <div align="center">
 
 Made with ☕ by [Robson Ramos](https://github.com/RobsonRamos) · Leave a ⭐ if a puzzle here made you think
